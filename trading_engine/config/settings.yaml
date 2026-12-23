@@ -1,0 +1,302 @@
+engine:
+  poll_interval_seconds: 5
+  dry_run: true
+  state_db_path: "state/trading_state.db"
+  default_interval: "15m"
+  lookback_days: 30
+  timezone: "Asia/Kolkata"
+
+market_hours:
+  market_open: "09:15"
+  entry_start: "09:20"
+  entry_cutoff: "15:00"
+  auto_square_off: "15:15"
+  market_close: "15:30"
+
+service:
+  # Continuous Docker + Telegram CNC & Intraday MIS Task Runner schedule (IST, Mon-Fri excl. NSE holidays)
+  active_start: "09:00"
+  active_end: "16:00"
+  order_start: "09:15"
+  order_end: "15:25"
+  enforce_order_hours: true
+  # Intraday MIS safeguards: pre-broker auto square-off at 15:10 IST (5 mins before Angel One 15:15 RMS penalty)
+  intraday_entry_start: "09:25"
+  intraday_entry_cutoff: "14:45"
+  intraday_square_off_time: "15:10"
+  poll_interval_seconds: 30
+  lookback_days: 45
+  feed_cache_ttl_seconds: 10
+  cnc_allow_short: false
+  token_check_time: "08:50"
+  token_alert_cooldown_minutes: 30
+  token_probe_symbol: "BHARTIARTL"
+  api_host: "0.0.0.0"
+  api_port: 8787
+  # Local SLM Natural Language Assistant (Ollama, e.g. qwen2.5:1.5b or llama3.2:1b)
+  slm:
+    enabled: true
+    provider: "ollama"
+    model: "qwen2.5:1.5b"
+    api_url: "http://localhost:11435"
+    timeout_seconds: 7.0
+    temperature: 0.1
+
+premarket_scanner:
+  enabled: true
+  scan_time_ist: "08:45"
+  reset_time_ist: "15:35"
+  min_order_value_cr: 25.0
+  max_shortlisted_stocks: 10
+  min_opening_wait_minutes: 10   # Wait until 09:25 IST before trading news stocks
+  max_gap_up_pct: 6.5            # Skip entries if stock gaps up > 6.5% at open
+  watchlist_path: "config/watchlist.json"
+  require_telegram_approval: true  # Wait for user to reply YES in Telegram before starting tasks
+  approved_product: "MIS"          # Auto-start approved news stocks as Intraday MIS
+  approved_interval: "15m"         # Default 15m intraday session for approved news stocks
+  auto_start_tasks: false          # Do not start until approved via Telegram YES
+  use_slm: false                   # Keep false on CPU VMs so bulk NSE/BSE scans finish in <2s without queuing Ollama
+
+risk:
+  max_daily_loss: 15000.0
+  max_trades_per_day: 12
+  max_concurrent_positions: 3
+  cooldown_seconds: 180
+  max_loss_per_trade: 4000.0
+  default_trailing_sl_pct: 0.005
+
+instruments:
+  indices:
+    NIFTY:
+      symbol: "NIFTY"
+      exchange: "NSE_INDEX"
+      options_exchange: "NFO"
+      lot_size: 65
+      expiry_type: "WEEKLY"
+      expiry_weekday: 1  # Tuesday (0=Mon, 1=Tue)
+    BANKNIFTY:
+      symbol: "BANKNIFTY"
+      exchange: "NSE_INDEX"
+      options_exchange: "NFO"
+      lot_size: 30
+      expiry_type: "MONTHLY"
+      expiry_weekday: 1  # Last Tuesday of month
+  equities:
+    RELIANCE:
+      symbol: "RELIANCE"
+      exchange: "NSE"
+      lot_size: 1
+      nifty_weight: 0.098
+    HDFCBANK:
+      symbol: "HDFCBANK"
+      exchange: "NSE"
+      lot_size: 1
+      nifty_weight: 0.115
+    ICICIBANK:
+      symbol: "ICICIBANK"
+      exchange: "NSE"
+      lot_size: 1
+      nifty_weight: 0.078
+    BHARTIARTL:
+      symbol: "BHARTIARTL"
+      exchange: "NSE"
+      lot_size: 1
+      nifty_weight: 0.042
+    INFY:
+      symbol: "INFY"
+      exchange: "NSE"
+      lot_size: 1
+      nifty_weight: 0.058
+
+strategies:
+  ema_crossover:
+    enabled: true
+    symbols:
+      - "KOTAKBANK"
+      - "HAL"
+      - "TRENT"
+      - "BHARTIARTL"
+      - "INFY"
+      - "BAJFINANCE"
+      - "RELIANCE"
+      - "AXISBANK"
+      - "HDFCBANK"
+      - "SBIN"
+      - "ICICIBANK"
+      - "ADANIPORTS"
+    exchange: "NSE"
+    # Set `intraday: true` (or pass `--intraday` CLI flag) to auto-switch to MIS mode
+    # with tighter stops (0.85%/1.5%), faster trailing (0.75%/0.28%), 09:25-14:45 entry window, and 15:15 EOD square-off
+    intraday: false
+    intraday_entry_start: "09:25"
+    intraday_entry_cutoff: "14:45"
+    intraday_square_off_time: "15:10"
+    intraday_min_entry_rvol: 1.05
+    intraday_min_adx: 18.0
+    intraday_min_ema_spread_pct: 0.06
+    intraday_use_atr_stop: true
+    intraday_atr_stop_mult: 2.0
+    intraday_max_atr_stop_pct: 3.0
+    intraday_breakeven_pct: 0.55
+    intraday_sl_cooldown_minutes: 30
+    intraday_max_sl_hits_per_day: 2
+    product: "CNC"
+    allow_short: true
+    fast_ema_period: 9
+    slow_ema_period: 21
+    trend_ema_period: 50
+    volume_lookback: 20
+    base_quantity: 10
+    add_quantity: 10
+    max_scale_ins: 3
+    rebase_step_factor: 1.25
+    volume_increase_ratio: 1.2
+    min_loss_exit_pct: 3.2
+    max_loss_stop_pct: 4.5
+    min_profit_exit_pct: 0.5
+    trailing_activation_pct: 1.8
+    trailing_drop_pct: 0.65
+    use_regime_filter: true
+    bear_slope_threshold_pct: -0.18
+    bear_regime_loss_exit_pct: 1.4
+    min_discount_for_scale_in_pct: 0.35
+    min_pyramid_profit_pct: 0.75
+    max_extension_pct: 2.5
+    max_entry_rsi: 78.0
+    default_interval: "1h"
+    auto_select_interval: false
+    symbol_intervals:
+      ADANIPORTS: "15m"
+      BAJFINANCE: "15m"
+      SBIN: "15m"
+      RELIANCE: "15m"
+      HAL: "1h"
+      TRENT: "1h"
+      KOTAKBANK: "1h"
+      ICICIBANK: "1h"
+      INFY: "1h"
+      HDFCBANK: "1h"
+      BHARTIARTL: "1h"
+    # Calibrated CNC intervals (used by Telegram `START <SYMBOL>` tasks)
+    cnc_symbol_intervals:
+      ADANIPORTS: "30m"
+      SBIN: "30m"
+      BAJFINANCE: "15m"
+      RELIANCE: "15m"
+      HAL: "1h"
+      TRENT: "1h"
+      KOTAKBANK: "1h"
+      ICICIBANK: "1h"
+      INFY: "1h"
+      HDFCBANK: "1h"
+      BHARTIARTL: "1h"
+
+  swing_momentum:
+    # Balanced 5-15 day CNC Swing (Daily trend/ADX/RS + 1h pullback entry + 50% partial @ +1.5R + Chandelier runner)
+    # Disabled in legacy main.py default loop; invoke via `START <SYMBOL> SWING` (Telegram/FastAPI) or `swing_backtest_runner.py`
+    enabled: false
+    symbols:
+      - "HAL"
+      - "TRENT"
+      - "ICICIBANK"
+      - "KOTAKBANK"
+      - "HDFCBANK"
+      - "RELIANCE"
+      - "INFY"
+      - "ADANIPORTS"
+      - "BAJFINANCE"
+      - "SBIN"
+      - "BHARTIARTL"
+    exchange: "NSE"
+    product: "CNC"
+    entry_interval: "1h"
+    portfolio_capital: 150000.0
+    risk_per_trade_pct: 1.0
+    max_concurrent_positions: 3
+    daily_short_ema: 10
+    daily_fast_ema: 20
+    daily_slow_ema: 50
+    min_daily_adx: 14.0
+    min_daily_atr_pct: 1.00
+    rs_lookback_days: 20
+    min_rs_spread_pct: -2.0
+    max_daily_ext_atr: 1.5
+    max_daily_rsi: 68.0
+    max_daily_rsi2_pullback: 30.0
+    swing_low_lookback: 7
+    fast_ema_period: 9
+    slow_ema_period: 21
+    trend_ema_period: 50
+    volume_lookback: 20
+    min_entry_rsi: 30.0
+    max_entry_rsi: 64.0
+    min_entry_rvol: 1.00
+    max_gap_up_pct: 2.5
+    value_zone_tolerance_pct: 2.5
+    stop_atr_multiplier: 2.5
+    min_stop_pct: 3.0
+    max_stop_pct: 6.0
+    max_catastrophe_stop_pct: 7.0
+    partial_book_r: 1.5
+    partial_book_ratio: 0.50
+    partial_min_gain_pct: 2.2
+    breakeven_fee_buffer_pct: 0.35
+    chandelier_atr_mult: 2.2
+    bear_chandelier_atr_mult: 1.6
+    strength_exit_rsi2: 88.0
+    strength_exit_min_gain_pct: 3.5
+    time_stop_days: 15
+    time_stop_min_gain_pct: 0.5
+    allow_pyramid: false
+    pyramid_min_r: 1.0
+    pyramid_rvol: 1.5
+    pyramid_size_ratio: 0.50
+
+  basket_momentum:
+    enabled: true
+    underlying: "NIFTY"
+    exchange: "NSE_INDEX"
+    product: "MIS"
+    lots: 1
+    lookback_bars: 3
+    momentum_threshold_pct: 0.25
+    divergence_threshold_pct: 0.15
+    stop_loss_pct: 0.35
+    take_profit_pct: 0.70
+    constituents:
+      RELIANCE: 0.098
+      HDFCBANK: 0.115
+      ICICIBANK: 0.078
+      BHARTIARTL: 0.042
+      INFY: 0.058
+
+  vwap_breakout:
+    enabled: true
+    symbols:
+      - "RELIANCE"
+      - "HDFCBANK"
+      - "ICICIBANK"
+    exchange: "NSE"
+    product: "MIS"
+    default_quantity: 25
+    band_sigma: 1.5
+    rvol_threshold: 1.8
+    rvol_lookback: 20
+    min_session_bars: 10
+    target_sigma: 3.0
+
+  liquidity_sweep:
+    enabled: true
+    symbols:
+      - "RELIANCE"
+      - "ICICIBANK"
+      - "INFY"
+    exchange: "NSE"
+    product: "MIS"
+    default_quantity: 25
+    swing_lookback: 15
+    rvol_absorption_threshold: 1.5
+    min_wick_to_body_ratio: 1.4
+    reward_risk_ratio: 2.0
+    max_stop_pct: 0.008
+

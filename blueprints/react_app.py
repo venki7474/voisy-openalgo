@@ -422,6 +422,13 @@ def react_agent_config():
     return serve_react_app()
 
 
+# Trading Engine - manages an external TradingEngine service (tasks, positions,
+# gate diagnostics, catalyst scanner, watchlist and command console).
+@react_bp.route("/trading-engine", strict_slashes=False)
+def react_trading_engine():
+    return serve_react_app()
+
+
 # Strategy Builder - multi-leg option strategy builder with payoff diagram
 @react_bp.route("/strategybuilder", strict_slashes=False)
 def react_strategybuilder():

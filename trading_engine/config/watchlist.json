@@ -1,0 +1,222 @@
+{
+  "core_stocks": [
+    {
+      "symbol": "RELIANCE",
+      "bias": "BOTH",
+      "is_fno": true
+    },
+    {
+      "symbol": "HDFCBANK",
+      "bias": "BOTH",
+      "is_fno": true
+    },
+    {
+      "symbol": "ICICIBANK",
+      "bias": "BOTH",
+      "is_fno": true
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "bias": "BOTH",
+      "is_fno": true
+    },
+    {
+      "symbol": "TRENT",
+      "bias": "BOTH",
+      "is_fno": true
+    },
+    {
+      "symbol": "HAL",
+      "bias": "BOTH",
+      "is_fno": true
+    }
+  ],
+  "news_stocks": [],
+  "news_details": [],
+  "pending_news_stocks": [
+    "BEL",
+    "LUPIN",
+    "LT",
+    "ARIS",
+    "NBCC",
+    "IONEXCHANG",
+    "JIOFIN",
+    "SHALPAINTS",
+    "DEEDEV",
+    "VAML",
+    "THERMAX",
+    "SINDHUTRAD"
+  ],
+  "pending_news_details": [
+    {
+      "symbol": "BEL",
+      "company_name": "Bharat Electronics Ltd",
+      "category": "ORDER_WIN",
+      "direction": "BULLISH",
+      "deal_value_cr": 480.0,
+      "mcap_ratio_pct": 2.18,
+      "is_fno": true,
+      "headline": "Received LoA worth \u20b9480 Cr for defense radar subsystems from Ministry of Defence.",
+      "timestamp": "2026-12-23 05:46 IST",
+      "source": "NSE",
+      "pdf_url": "",
+      "filing_id": "8e29bea8eb2e6700"
+    },
+    {
+      "symbol": "LUPIN",
+      "company_name": "Lupin Ltd",
+      "category": "REGULATORY_NEGATIVE",
+      "direction": "BEARISH",
+      "deal_value_cr": 0.0,
+      "mcap_ratio_pct": 0.0,
+      "is_fno": true,
+      "headline": "USFDA inspection concluded with Form 483 observations and Import Alert.",
+      "timestamp": "2026-12-23 05:46 IST",
+      "source": "NSE",
+      "pdf_url": "",
+      "filing_id": "32dc7412614ae833"
+    },
+    {
+      "symbol": "LT",
+      "company_name": "Larsen & Toubro Limited",
+      "category": "STRATEGIC_MA",
+      "direction": "BULLISH",
+      "deal_value_cr": 1358.4,
+      "mcap_ratio_pct": 0.27,
+      "is_fno": true,
+      "headline": "Larsen & Toubro Limited has informed the Exchange about Acquisition",
+      "timestamp": "22-Dec-2026 17:16:48",
+      "source": "NSE",
+      "pdf_url": "https://nsearchives.nseindia.in/corporate/AB_22122026171520_Reg30IntimationSPA.pdf",
+      "filing_id": "db2f1377de23d03e"
+    },
+    {
+      "symbol": "ARIS",
+      "company_name": "Arisinfra Solutions Limited",
+      "category": "STRATEGIC_MA",
+      "direction": "BULLISH",
+      "deal_value_cr": 1150.0,
+      "mcap_ratio_pct": 0.0,
+      "is_fno": false,
+      "headline": "Arisinfra Solutions Limited has informed the Exchange regarding a press release dated December 22, 2026, titled \"ARIS Deepens Capacit'e Relationship with Potential Rs. 350 Cr Ma...",
+      "timestamp": "22-Dec-2026 10:30:51",
+      "source": "NSE",
+      "pdf_url": "https://nsearchives.nseindia.in/corporate/ARISINFRA2024_22122026102905_Press_Release.pdf",
+      "filing_id": "0d139d9c5660d6be"
+    },
+    {
+      "symbol": "NBCC",
+      "company_name": "NBCC (India) Limited",
+      "category": "ORDER_WIN",
+      "direction": "BULLISH",
+      "deal_value_cr": 206.7,
+      "mcap_ratio_pct": 0.0,
+      "is_fno": false,
+      "headline": "NBCC (India) Limited has informed the Exchange regarding 'Intimation of Work Orders received by NBCC (India) Limited in the ordinary course of business amounting to Rs. 206.70 C...",
+      "timestamp": "22-Dec-2026 17:05:52",
+      "source": "NSE",
+      "pdf_url": "https://nsearchives.nseindia.in/corporate/NBCC_22122026170455_intimation.pdf",
+      "filing_id": "28346f94ce7250b3"
+    },
+    {
+      "symbol": "IONEXCHANG",
+      "company_name": "ION Exchange (India) Limited",
+      "category": "ORDER_WIN",
+      "direction": "BULLISH",
+      "deal_value_cr": 199.2,
+      "mcap_ratio_pct": 0.0,
+      "is_fno": false,
+      "headline": "ION Exchange (India) Limited has informed the Exchange that the Company has been awarded an Order Confirmation by Adani Power Limited.",
+      "timestamp": "22-Dec-2026 18:58:34",
+      "source": "NSE",
+      "pdf_url": "https://nsearchives.nseindia.in/corporate/IONEXCHANGE_22122026185615_Stock_Exchange_Announcement_Adani_Power_CPU_Units_-_18_Dec_26.pdf",
+      "filing_id": "ad7402728fcf96c7"
+    },
+    {
+      "symbol": "JIOFIN",
+      "company_name": "Jio Financial Services Limited",
+      "category": "STRATEGIC_MA",
+      "direction": "BULLISH",
+      "deal_value_cr": 100.0,
+      "mcap_ratio_pct": 0.0,
+      "is_fno": false,
+      "headline": "Investment in Allianz Jio Reinsurance Limited, joint venture of the Company and Allianz Europe B.V.",
+      "timestamp": "22-Dec-2026 16:47:19",
+      "source": "NSE",
+      "pdf_url": "https://nsearchives.nseindia.in/corporate/JIOFINANCIAL_22122026164224_JFSL.pdf",
+      "filing_id": "ea4db70746fe53dd"
+    },
+    {
+      "symbol": "SHALPAINTS",
+      "company_name": "Shalimar Paints Limited",
+      "category": "ORDER_WIN",
+      "direction": "BULLISH",
+      "deal_value_cr": 50.3,
+      "mcap_ratio_pct": 0.0,
+      "is_fno": false,
+      "headline": "Shalimar Paints Limited has informed the Exchange regarding a press release dated December 22, 2026, titled \"Shalimar wins  10.62 million of tile export orders and a &#8377;50.3...",
+      "timestamp": "22-Dec-2026 16:21:32",
+      "source": "NSE",
+      "pdf_url": "https://nsearchives.nseindia.in/corporate/SHALPAINTS_22122026162103_BSENSEReg30.pdf",
+      "filing_id": "2787668c774b2a89"
+    },
+    {
+      "symbol": "DEEDEV",
+      "company_name": "DEE Development Engineers Limited",
+      "category": "ORDER_WIN",
+      "direction": "BULLISH",
+      "deal_value_cr": 50.0,
+      "mcap_ratio_pct": 0.0,
+      "is_fno": false,
+      "headline": "DEE Development Engineers Limited has informed the Exchange about Bagging/Receiving of orders/contracts from Bharat Heavy Electronics Limited for manufacturing and supply of Sea...",
+      "timestamp": "22-Dec-2026 10:13:24",
+      "source": "NSE",
+      "pdf_url": "https://nsearchives.nseindia.in/corporate/DDEL_22122026101312_NSEBSESIGNED.pdf",
+      "filing_id": "b00a8aed11db3b18"
+    },
+    {
+      "symbol": "VAML",
+      "company_name": "Vedanta Aluminium Metal Limited",
+      "category": "BUYBACK_BONUS",
+      "direction": "BULLISH",
+      "deal_value_cr": 0.0,
+      "mcap_ratio_pct": 0.0,
+      "is_fno": false,
+      "headline": "Vedanta Aluminium Metal Limited has informed the Exchange that Record date for the purpose of Buyback  is 29-Dec-2026.",
+      "timestamp": "22-Dec-2026 16:23:44",
+      "source": "NSE",
+      "pdf_url": "https://nsearchives.nseindia.in/corporate/VAML_22122026162320_VAMLOutcomeofBoardMeetingsigned.pdf",
+      "filing_id": "30ef4622a6c7caf3"
+    },
+    {
+      "symbol": "THERMAX",
+      "company_name": "Thermax Limited",
+      "category": "STRATEGIC_MA",
+      "direction": "BULLISH",
+      "deal_value_cr": 0.0,
+      "mcap_ratio_pct": 0.0,
+      "is_fno": false,
+      "headline": "Thermax Limited has informed the Exchange about Acquisition",
+      "timestamp": "22-Dec-2026 19:33:41",
+      "source": "NSE",
+      "pdf_url": "https://nsearchives.nseindia.in/corporate/THERMAXNSE_22122026193314_SEIntimationacquisitionFSGE.pdf",
+      "filing_id": "7ff6df55ab9403ea"
+    },
+    {
+      "symbol": "SINDHUTRAD",
+      "company_name": "Sindhu Trade Links Limited",
+      "category": "STRATEGIC_MA",
+      "direction": "BULLISH",
+      "deal_value_cr": 0.0,
+      "mcap_ratio_pct": 0.0,
+      "is_fno": false,
+      "headline": "Sindhu Trade Links Limited\u00a0has Submitted to the Exchange a copy of Disclosure under Regulation 10 (5) of the Securities and Exchange Board of India (Substantial Acquisition of S...",
+      "timestamp": "22-Dec-2026 18:50:23",
+      "source": "NSE",
+      "pdf_url": "https://nsearchives.nseindia.in/corporate/team_bbodade_22122026184642_SINDHUTRAD.zip",
+      "filing_id": "fb18a77b7da8f79c"
+    }
+  ],
+  "paused": false,
+  "updated_at": "2026-12-23T05:47:21.620735+05:30"
+}

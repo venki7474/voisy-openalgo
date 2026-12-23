@@ -1232,6 +1232,24 @@ wheels = [
 ]
 
 [[package]]
+name = "fastapi"
+version = "0.168.4"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "annotated-doc" },
+    { name = "anyio" },
+    { name = "opentelemetry-api" },
+    { name = "pydantic" },
+    { name = "starlette" },
+    { name = "typing-extensions" },
+    { name = "typing-inspection" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/22/6c/d99381b3fdd5762e1bde4242d4a1e104be4c5914f0f1d2acd841febc50ab/fastapi-0.168.4.tar.gz", hash = "sha256:20f79c987662b83fffef28c71b4893335f5019638e05ab99d9da7c836bed107a", size = 569264, upload-time = "2026-12-21T14:34:56.817Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/39/36/29dcafbb49f78f9aa9b421c2f3594de4490cff8e69edeb464cdf4ce4b2ae/fastapi-0.168.4-py3-none-any.whl", hash = "sha256:93a769d406576581ac037d6f4b6a16f065b6a010f4749175a11a20506cafaf66", size = 165487, upload-time = "2026-12-21T14:34:55.367Z" },
+]
+
+[[package]]
 name = "fastjsonschema"
 version = "2.22.2"
 source = { registry = "https://pypi.org/simple" }
@@ -2987,6 +3005,7 @@ dependencies = [
     { name = "duckdb" },
     { name = "email-validator" },
     { name = "executing" },
+    { name = "fastapi" },
     { name = "fastjsonschema" },
     { name = "fastparquet" },
     { name = "flask" },
@@ -3064,6 +3083,7 @@ dependencies = [
     { name = "pyjwt" },
     { name = "pyngrok" },
     { name = "pyotp" },
+    { name = "pypdf" },
     { name = "pytest" },
     { name = "pytest-timeout" },
     { name = "python-dateutil" },
@@ -3164,6 +3184,7 @@ requires-dist = [
     { name = "duckdb", specifier = "==1.5.5" },
     { name = "email-validator", specifier = "==2.3.0" },
     { name = "executing", specifier = "==2.2.1" },
+    { name = "fastapi", specifier = ">=0.115.0" },
     { name = "fastjsonschema", specifier = "==2.22.2" },
     { name = "fastparquet", specifier = "==2025.12.0" },
     { name = "flask", specifier = "==3.1.3" },
@@ -3241,6 +3262,7 @@ requires-dist = [
     { name = "pyjwt", specifier = "==2.15.1" },
     { name = "pyngrok", specifier = "==7.5.1" },
     { name = "pyotp", specifier = "==2.10.0" },
+    { name = "pypdf", specifier = ">=4.0.0" },
     { name = "pytest", specifier = "==9.1.1" },
     { name = "pytest-timeout", specifier = "==2.4.0" },
     { name = "python-dateutil", specifier = "==2.9.0.post0" },
@@ -3350,6 +3372,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/5b/c1/24005f46ab2f9a2667c53e293e20534d09712b4af174810206ab3f0c1943/openstatz-0.4.1.tar.gz", hash = "sha256:92e93996d53dc88d7e9f7a71054b1c2ee891f86a27148a79b3307721083aab14", size = 739893, upload-time = "2026-07-12T15:52:03.204Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/07/2d/28f1c204d35838b2060a011f4e641db40487fcac56a8e71a310628d4642e/openstatz-0.4.1-py3-none-any.whl", hash = "sha256:e7217dcb4c5b3e4af3d71fb6e0e9be6539a447c07a58a6d19f873da2d45b15a5", size = 753523, upload-time = "2026-07-12T15:52:01.478Z" },
+]
+
+[[package]]
+name = "opentelemetry-api"
+version = "1.46.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ce/34/4c10355ecd42186c1b6585ec1bb8515e7ea2b62aa271664feb60f723e9e1/opentelemetry_api-1.46.2.tar.gz", hash = "sha256:8d740299afccbd592fce4e3b37cb48f5f4719ed1ace5415b6e5db9654725ad16", size = 86882, upload-time = "2026-12-17T10:11:16.518Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/df/7a/5fb1f2575720f2eede57a24fa0b30a44b12e38d3ca1ca1268a4df2b6475b/opentelemetry_api-1.46.2-py3-none-any.whl", hash = "sha256:fabde235081afc2c5a5203d5df75e15297720295c423a6258ac729b60d6ac15e", size = 66146, upload-time = "2026-12-17T10:10:55.957Z" },
 ]
 
 [[package]]
@@ -4153,6 +4187,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/f3/91/9c6ee907786a473bf81c5f53cf703ba0957b23ab84c264080fb5a450416f/pyparsing-3.3.2.tar.gz", hash = "sha256:c777f4d763f140633dcb6d8a3eda953bf7a214dc4eff598413c070bcdc117cbc", size = 6851574, upload-time = "2026-01-21T03:57:59.36Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/10/bd/c038d7cc38edc1aa5bf91ab8068b63d4308c66c4c8bb3cbba7dfbc049f9c/pyparsing-3.3.2-py3-none-any.whl", hash = "sha256:850ba148bd908d7e2411587e247a1e4f0327839c40e2e5e6d05a007ecc69911d", size = 122781, upload-time = "2026-01-21T03:57:55.912Z" },
+]
+
+[[package]]
+name = "pypdf"
+version = "7.4.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/34/eb/29d0fc2724ebf0d78be78e6d3f48b2eb3bb44440136b666a0becc2ce99b9/pypdf-7.4.2.tar.gz", hash = "sha256:f1051628b0743fbbb547b7d2a2cfac8a66dafd038605502b8a0f5fd815ce9f59", size = 7301874, upload-time = "2026-12-19T09:25:11.256Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/22/9e/d1dfa9f3fe72390050fff365c34137aab93f9d46771046fdd33ba0281ada/pypdf-7.4.2-py3-none-any.whl", hash = "sha256:50c057d2928b337757944aff50d9da4f72666381f9f94f3684f490f1380bd3f7", size = 441183, upload-time = "2026-12-19T09:25:08.781Z" },
 ]
 
 [[package]]
