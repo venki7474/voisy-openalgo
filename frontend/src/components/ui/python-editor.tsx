@@ -14,6 +14,8 @@ interface PythonEditorProps {
   placeholder?: string
   className?: string
   height?: string
+  maxHeight?: string
+  lineWrapping?: boolean
 }
 
 // Custom Python syntax theme
@@ -76,16 +78,15 @@ const createBaseTheme = (isDark: boolean): Extension => {
     '&': {
       fontSize: '13px',
       fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace',
-      height: '100%',
       backgroundColor: 'transparent',
     },
     '&.cm-editor': {
-      height: '100%',
       backgroundColor: 'transparent',
     },
     '.cm-scroller': {
       overflow: 'auto',
-      height: '100%',
+      flex: '1 1 auto',
+      minHeight: '0',
       backgroundColor: 'transparent',
     },
     '.cm-content': {
@@ -134,24 +135,44 @@ export function PythonEditor({
   placeholder,
   className = '',
   height = '100%',
+  maxHeight,
+  lineWrapping = true,
 }: PythonEditorProps) {
   const { mode, appMode } = useThemeStore()
   // Dark mode when: explicit dark theme OR analyzer mode (always dark purple theme)
   const isDark = mode === 'dark' || appMode === 'analyzer'
+  const isFillHeight = height === '100%'
 
   const extensions = useMemo(() => {
-    return [python(), createPythonTheme(isDark), createBaseTheme(isDark), EditorView.lineWrapping]
-  }, [isDark])
+    const exts = [python(), createPythonTheme(isDark), createBaseTheme(isDark)]
+    if (lineWrapping) {
+      exts.push(EditorView.lineWrapping)
+    }
+    return exts
+  }, [isDark, lineWrapping])
+
+  const containerStyle =
+    !isFillHeight || maxHeight
+      ? {
+          ...(isFillHeight ? {} : { height }),
+          ...(maxHeight ? { maxHeight } : {}),
+        }
+      : undefined
 
   return (
-    <div className={`h-full w-full ${className}`}>
+    <div
+      className={`w-full ${isFillHeight ? 'h-full' : ''} ${className}`.trim()}
+      style={containerStyle}
+    >
       <CodeMirror
+        className="h-full"
         value={value}
         onChange={onChange}
         extensions={extensions}
         readOnly={readOnly}
         placeholder={placeholder}
         height={height}
+        maxHeight={maxHeight}
         theme={isDark ? 'dark' : 'light'}
         basicSetup={{
           lineNumbers: true,

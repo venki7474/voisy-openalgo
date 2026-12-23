@@ -180,6 +180,8 @@ dependencies = [
   "litellm==1.110.1",
   "agno==3.0.5",
   "ddgs>=9.16.0",
+  "fastapi>=0.115.0",
+  "pypdf>=4.0.0",
 ]
 
 [tool.uv]

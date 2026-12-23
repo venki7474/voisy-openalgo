@@ -110,6 +110,9 @@ const FlowIndex = lazy(() => import('@/pages/flow/FlowIndex'))
 const FlowEditor = lazy(() => import('@/pages/flow/FlowEditor'))
 const FlowKeyboardShortcuts = lazy(() => import('@/pages/flow/FlowKeyboardShortcuts'))
 
+// Trading Engine bridge page
+const TradingEngine = lazy(() => import('@/pages/TradingEngine'))
+
 // Leverage page (crypto brokers only)
 const Leverage = lazy(() => import('@/pages/Leverage'))
 
@@ -285,6 +288,8 @@ function App() {
                 {/* Flow Editor */}
                 <Route path="/flow" element={<FlowIndex />} />
                 <Route path="/flow/shortcuts" element={<FlowKeyboardShortcuts />} />
+                {/* Trading Engine */}
+                <Route path="/trading-engine" element={<TradingEngine />} />
                 {/* Leverage Configuration (crypto brokers only) */}
                 <Route path="/leverage" element={<LeverageRoute />} />
                 {/* Phase 7: Admin */}

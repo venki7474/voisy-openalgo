@@ -15,6 +15,7 @@ services:
       - ./data/logs:/app/logs             # Web server logs
       - ./data/log:/app/log               # App logic logs
       - ./strategies:/app/strategies      # YOUR PYTHON CODE (Edit these here!)
+      - ./data/trading_engine_state:/app/trading_engine/state  # Bundled Trading Engine SQLite & JSON state
       - ./data/keys:/app/keys             # API Keys
       #- ./.env:/app/.env:ro           # Temporary directory for numba/scipy (named volume)
       # Long form with create_host_path off on purpose: when .env is missing

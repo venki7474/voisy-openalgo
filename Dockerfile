@@ -76,10 +76,10 @@ COPY --from=frontend-builder --chown=appuser:appuser /app/frontend/dist /app/fro
 #     there — which breaks any atomic-write helper that needs to put a
 #     temp file in /app (e.g. utils/env_check.py rotating FERNET_SALT in
 #     /app/.env). See marketcalls/openalgo#1394.
-RUN mkdir -p /app/log /app/log/strategies /app/db /app/tmp /app/tmp/numba_cache /app/tmp/matplotlib /app/strategies /app/strategies/scripts /app/strategies/examples /app/keys && \
+RUN mkdir -p /app/log /app/log/strategies /app/log/trading_engine /app/db /app/tmp /app/tmp/numba_cache /app/tmp/matplotlib /app/strategies /app/strategies/scripts /app/strategies/examples /app/trading_engine/state /app/keys && \
     chown appuser:appuser /app && \
-    chown -R appuser:appuser /app/log /app/db /app/tmp /app/strategies /app/keys && \
-    chmod -R 755 /app/strategies /app/log /app/tmp && \
+    chown -R appuser:appuser /app/log /app/db /app/tmp /app/strategies /app/trading_engine /app/keys && \
+    chmod -R 755 /app/strategies /app/trading_engine /app/log /app/tmp && \
     chmod 700 /app/keys && \
     touch /app/.env && chown appuser:appuser /app/.env && chmod 666 /app/.env
 # 5 – entrypoint script and fix line endings

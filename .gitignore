@@ -148,3 +148,8 @@ docs/audit/qa_audit/**/qa_sandbox_*.csv
 docs/audit/qa_audit/**/qa_live_*.csv
 # Excel writes a ~$-prefixed lock file next to any workbook left open.
 docs/audit/qa_audit/**/~$*
+
+# Bundled Trading Engine runtime state, process logs, and local config with secrets
+trading_engine/state/
+log/trading_engine/
+db/trading_engine_config.json
